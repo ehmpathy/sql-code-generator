@@ -154,7 +154,7 @@ SELECT
 FROM suggestions s
 WHERE 1=1
   AND s.suggestion_source_id = get_id_from_suggestion_source_name(:name)
-  AND s.created_at > '2020-01-01';
+  AND s.created_at > '2020-01-01 xx:xx:xx';
       `.trim(),
       def: new TypeDefinitionOfQueryInputVariable({
         name: 'name',
@@ -173,7 +173,7 @@ SELECT
   suggestion.uuid
 FROM suggestions s
 WHERE 1=1
-  AND s.created_at > '2020-01-01'
+  AND s.created_at > '2020-01-01 xx:xx:xx'
 LIMIT :limit
       `.trim(),
       def: new TypeDefinitionOfQueryInputVariable({
@@ -191,7 +191,7 @@ SELECT
 FROM suggestions s
 WHERE 1=1
   AND s.status = :status
-  AND s.created_at > '2020-01-01'
+  AND s.created_at > '2020-01-01 xx:xx:xx'
 limit :limit;
       `.trim(),
       def: new TypeDefinitionOfQueryInputVariable({
