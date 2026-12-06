@@ -3,8 +3,8 @@ import chalk from 'chalk';
 import {
   QueryDeclaration,
   type ResourceDeclaration,
-} from '@src/domain.objects';
-import { getTypeDefinitionFromDeclaration } from '@src/domain.operations/sqlToTypeDefinitions/getTypeDefinitionFromDeclaration';
+} from '@/src/domain.objects';
+import { getTypeDefinitionFromDeclaration } from '@/src/domain.operations/sqlToTypeDefinitions/getTypeDefinitionFromDeclaration';
 
 class ErrorExtractingTypeDefinitionFromDeclaration extends Error {
   constructor({

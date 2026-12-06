@@ -1,4 +1,4 @@
-import { DataType } from '@src/domain.objects';
+import { DataType } from '@/src/domain.objects';
 
 // https://dev.mysql.com/doc/refman/8.0/en/string-types.html
 const mysqlStringTypes = [

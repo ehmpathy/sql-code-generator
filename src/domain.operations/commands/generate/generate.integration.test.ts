@@ -1,7 +1,7 @@
 import { getError } from 'test-fns';
 
-import { TEST_ASSETS_ROOT_DIR } from '@src/domain.operations/.test.assets/directory';
-import { readFile } from '@src/domain.operations/commands/utils/fileIO';
+import { TEST_ASSETS_ROOT_DIR } from '@/src/domain.operations/.test.assets/directory';
+import { readFile } from '@/src/domain.operations/commands/utils/fileIO';
 
 import { generate } from './generate';
 

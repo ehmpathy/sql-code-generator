@@ -1,7 +1,7 @@
 import strip from 'sql-strip-comments';
 
-import { TypeDefinitionOfResourceTable } from '@src/domain.objects';
-import { castCommasInParensToPipesForTokenSafety } from '@src/domain.operations/sqlToTypeDefinitions/resource/common/castCommasInParensToPipesForTokenSafety';
+import { TypeDefinitionOfResourceTable } from '@/src/domain.objects';
+import { castCommasInParensToPipesForTokenSafety } from '@/src/domain.operations/sqlToTypeDefinitions/resource/common/castCommasInParensToPipesForTokenSafety';
 
 import { extractTypeDefinitionFromColumnSql } from './extractTypeDefinitionFromColumnSql';
 

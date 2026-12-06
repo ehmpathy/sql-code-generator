@@ -3,7 +3,7 @@ import {
   type GeneratedOutputPaths,
   type TypeDefinition,
   TypeDefinitionOfQuery,
-} from '@src/domain.objects';
+} from '@/src/domain.objects';
 
 import { defineTypescriptCommonExportsForQueryFunctions } from './defineTypescriptCommonExportsForQueryFunctions';
 import { defineTypescriptExecuteQueryWithBestPracticesFunction } from './defineTypescriptExecuteQueryWithBestPracticesFunction';

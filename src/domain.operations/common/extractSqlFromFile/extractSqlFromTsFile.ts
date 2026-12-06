@@ -1,4 +1,4 @@
-import { readFileAsync } from '@src/domain.operations/common/readFileAsync';
+import { readFileAsync } from '@/src/domain.operations/common/readFileAsync';
 
 /*
   note: in order to not block users when they have typescript type errors (by using ts-node),

@@ -1,5 +1,5 @@
-import { extractSqlFromFile } from '@src/domain.operations/common/extractSqlFromFile';
-import { extractTypeDefinitionFromTableSql } from '@src/domain.operations/sqlToTypeDefinitions/resource/table/extractTypeDefinitionFromTableSql';
+import { extractSqlFromFile } from '@/src/domain.operations/common/extractSqlFromFile';
+import { extractTypeDefinitionFromTableSql } from '@/src/domain.operations/sqlToTypeDefinitions/resource/table/extractTypeDefinitionFromTableSql';
 
 import { defineTypescriptTypesForTable } from './defineTypescriptTypesForTable';
 

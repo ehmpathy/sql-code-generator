@@ -1,6 +1,6 @@
-import { TypeDefinitionOfQuerySelectExpression } from '@src/domain.objects';
-import { SqlSubqueryReference } from '@src/domain.objects/SqlSubqueryReference';
-import { TypeDefinitionReference } from '@src/domain.objects/TypeDefinitionReference';
+import { TypeDefinitionOfQuerySelectExpression } from '@/src/domain.objects';
+import { SqlSubqueryReference } from '@/src/domain.objects/SqlSubqueryReference';
+import { TypeDefinitionReference } from '@/src/domain.objects/TypeDefinitionReference';
 
 import { extractTypeDefinitionFromSelectExpressionSql } from './extractTypeDefinitionFromSelectExpressionSql';
 

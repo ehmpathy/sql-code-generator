@@ -1,7 +1,7 @@
 import strip from 'sql-strip-comments';
 
-import { flattenSqlByReferencingAndTokenizingSubqueries } from '@src/domain.operations/sqlToTypeDefinitions/query/common/flattenSqlByReferencingAndTokenizingSubqueries';
-import { castCommasInParensToPipesForTokenSafety } from '@src/domain.operations/sqlToTypeDefinitions/resource/common/castCommasInParensToPipesForTokenSafety';
+import { flattenSqlByReferencingAndTokenizingSubqueries } from '@/src/domain.operations/sqlToTypeDefinitions/query/common/flattenSqlByReferencingAndTokenizingSubqueries';
+import { castCommasInParensToPipesForTokenSafety } from '@/src/domain.operations/sqlToTypeDefinitions/resource/common/castCommasInParensToPipesForTokenSafety';
 
 import { extractTypeDefinitionFromSelectExpressionSql } from './extractTypeDefinitionFromSelectExpressionSql';
 

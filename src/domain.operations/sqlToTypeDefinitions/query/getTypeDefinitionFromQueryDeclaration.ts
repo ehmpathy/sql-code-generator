@@ -1,4 +1,4 @@
-import type { QueryDeclaration } from '@src/domain.objects';
+import type { QueryDeclaration } from '@/src/domain.objects';
 
 import { extractNameFromQuerySql } from './extractNameFromQuerySql';
 import { extractTypeDefinitionFromQuerySql } from './extractTypeDefinitionFromQuerySql';

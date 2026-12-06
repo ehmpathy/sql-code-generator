@@ -1,4 +1,4 @@
-import { DatabaseLanguage } from '@src/domain.objects';
+import { DatabaseLanguage } from '@/src/domain.objects';
 
 const LANGUAGE_TO_EXECUTE_RETURN_TYPE: { [index in DatabaseLanguage]: string } =
   {

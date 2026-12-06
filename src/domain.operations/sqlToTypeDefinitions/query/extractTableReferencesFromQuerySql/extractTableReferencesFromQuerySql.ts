@@ -1,4 +1,4 @@
-import { flattenSqlByReferencingAndTokenizingSubqueries } from '@src/domain.operations/sqlToTypeDefinitions/query/common/flattenSqlByReferencingAndTokenizingSubqueries';
+import { flattenSqlByReferencingAndTokenizingSubqueries } from '@/src/domain.operations/sqlToTypeDefinitions/query/common/flattenSqlByReferencingAndTokenizingSubqueries';
 
 import { extractTypeDefinitionFromTableReference } from './extractTypeDefinitionFromTableReference';
 import { tryToExtractTableReferenceSqlSet } from './tryToExtractTableReferenceSqlSetFromQuerySql';

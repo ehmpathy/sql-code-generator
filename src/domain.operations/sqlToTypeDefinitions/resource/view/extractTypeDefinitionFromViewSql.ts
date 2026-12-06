@@ -1,5 +1,5 @@
-import { TypeDefinitionOfResourceView } from '@src/domain.objects/TypeDefinitionOfResourceView';
-import { extractTypeDefinitionFromQuerySql } from '@src/domain.operations/sqlToTypeDefinitions/query/extractTypeDefinitionFromQuerySql';
+import { TypeDefinitionOfResourceView } from '@/src/domain.objects/TypeDefinitionOfResourceView';
+import { extractTypeDefinitionFromQuerySql } from '@/src/domain.operations/sqlToTypeDefinitions/query/extractTypeDefinitionFromQuerySql';
 
 /*
   note: a view is effectively a named alias for a query

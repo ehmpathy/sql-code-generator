@@ -13,13 +13,37 @@ concurrency:
   cancel-in-progress: true #  cancel workflows for non-latest commits
 
 permissions:
-  id-token: write # required for oidc
   contents: read
 
 jobs:
   suite:
+    # .why = id-token at job scope: the suite mints oidc tokens; the guard below never does
+    permissions:
+      id-token: write # required for oidc; a called workflow cannot exceed its caller's grant
+      contents: read
     uses: ./.github/workflows/.test.yml
     with:
       creds-aws-region: us-east-1
-      creds-aws-role-arn: ${{ vars.CREDS_CICD_AWS_DEV_OIDC_ROLE_ARN }} # use aws auth via oidc, if this repo supplies it
+      creds-aws-role-arn: ${{ vars.CREDS_CICD_AWS_PREP_OIDC_ROLE_ARN }} # use aws auth via oidc, if this repo supplies it
     secrets: inherit # keyrack firewall in .test.yml filters to declared keys
+
+  # .what = the one check branch protection pins for the suite (with pullreq-title)
+  # .why  = protection that names inner jobs strands every upgrade pr whose jobs were renamed;
+  #         one stable guard decouples protection from job names, so a rename is free
+  # .note = a verdict, never a test; its logic lives in .github/actions/guard
+  guard:
+    if: always()
+    needs: [suite]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout the guard
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: .github/actions/guard
+          sparse-checkout-cone-mode: false
+
+      - name: require every suite job to pass, or name each that did not
+        uses: ./.github/actions/guard
+        with:
+          suite-result: ${{ needs.suite.result }}
+          suite-job-results: ${{ toJSON(needs.suite.outputs) }}

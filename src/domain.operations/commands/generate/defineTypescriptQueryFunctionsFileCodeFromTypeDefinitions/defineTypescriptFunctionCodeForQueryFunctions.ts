@@ -1,5 +1,5 @@
-import type { TypeDefinitionOfQuery } from '@src/domain.objects';
-import { defineTypescriptQueryFunctionForQuery } from '@src/domain.operations/typeDefinitionsToCode/query/defineTypescriptQueryFunctionForQuery';
+import type { TypeDefinitionOfQuery } from '@/src/domain.objects';
+import { defineTypescriptQueryFunctionForQuery } from '@/src/domain.operations/typeDefinitionsToCode/query/defineTypescriptQueryFunctionForQuery';
 
 export const defineTypescriptFunctionCodeForQueryFunctions = ({
   queryDefinitions,

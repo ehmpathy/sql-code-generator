@@ -1,5 +1,5 @@
-import { TypeDefinitionOfQueryTableReference } from '@src/domain.objects';
-import { extractSqlFromFile } from '@src/domain.operations/common/extractSqlFromFile';
+import { TypeDefinitionOfQueryTableReference } from '@/src/domain.objects';
+import { extractSqlFromFile } from '@/src/domain.operations/common/extractSqlFromFile';
 
 import { extractTableReferencesFromQuerySql } from './extractTableReferencesFromQuerySql';
 

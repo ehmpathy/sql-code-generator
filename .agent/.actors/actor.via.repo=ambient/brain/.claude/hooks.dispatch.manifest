@@ -1,0 +1,63 @@
+# rhachet hooks.dispatch manifest v1 — written by `rhx init --hooks`; fields split by \x1f
+# SessionStart · * · 25s · repo=bhrain/role=driver · ./node_modules/.bin/rhx route.drive --when hook.onBoot
+SessionStart*25repo=bhrain/role=driverrhx-skill.agent/repo=bhrain/role=driver/skills/route.drive.sh🪨 run solid skill repo=bhrain/role=driver/skill=route.drive--skillroute.drive--whenhook.onBoot./node_modules/.bin/rhx route.drive --when hook.onBoot
+# PreToolUse · Write|Edit · 5s · repo=bhrain/role=driver · ./node_modules/.bin/rhx route.bounce --mode hook
+PreToolUseWrite|Edit5repo=bhrain/role=driverrhx-skill.agent/repo=bhrain/role=driver/skills/route.bounce.sh🪨 run solid skill repo=bhrain/role=driver/skill=route.bounce--skillroute.bounce--modehook./node_modules/.bin/rhx route.bounce --mode hookbefore
+# PreToolUse · Read|Write|Edit|Bash · 5s · repo=bhrain/role=driver · ./node_modules/.bin/rhx route.mutate.guard --mode hook
+PreToolUseRead|Write|Edit|Bash5repo=bhrain/role=driverrhx-skill.agent/repo=bhrain/role=driver/skills/route.mutate.guard.sh🪨 run solid skill repo=bhrain/role=driver/skill=route.mutate.guard--skillroute.mutate.guard--modehook./node_modules/.bin/rhx route.mutate.guard --mode hookbefore
+# PreToolUse · Bash · 5s · repo=bhrain/role=driver · ./node_modules/.bin/rhx route.foreground.guard --mode hook
+PreToolUseBash5repo=bhrain/role=driverrhx-skill.agent/repo=bhrain/role=driver/skills/route.foreground.guard.sh🪨 run solid skill repo=bhrain/role=driver/skill=route.foreground.guard--skillroute.foreground.guard--modehook./node_modules/.bin/rhx route.foreground.guard --mode hookbefore
+# Stop · * · 25s · repo=bhrain/role=driver · ./node_modules/.bin/rhx route.drive --when hook.onStop
+Stop*25repo=bhrain/role=driverrhx-skill.agent/repo=bhrain/role=driver/skills/route.drive.sh🪨 run solid skill repo=bhrain/role=driver/skill=route.drive--skillroute.drive--whenhook.onStop./node_modules/.bin/rhx route.drive --when hook.onStop
+# SessionStart · * · 10s · repo=bhuild/role=behaver · ./node_modules/.bin/rhachet run --repo bhuild --role behaver --init claude.hooks/sessionstart.boot-behavior
+SessionStart*10repo=bhuild/role=behaverrhx-init.agent/repo=bhuild/role=behaver/inits/claude.hooks/sessionstart.boot-behavior.sh💪 init role repo=bhuild/role=behaver/init=claude.hooks/sessionstart.boot-behavior--repobhuild--rolebehaver--initclaude.hooks/sessionstart.boot-behavior./node_modules/.bin/rhachet run --repo bhuild --role behaver --init claude.hooks/sessionstart.boot-behavior
+# Stop · * · 10s · repo=bhuild/role=dispatcher · node -e "import('rhachet-roles-bhuild/cli').then(m => m.cli.radioTaskQueue())" -- get --when hook.onStop
+Stop*10repo=bhuild/role=dispatcherforeignnode -e "import('rhachet-roles-bhuild/cli').then(m => m.cli.radioTaskQueue())" -- get --when hook.onStop
+# Stop · * · 30s · repo=bhuild/role=dispatcher · node -e "import('rhachet-roles-bhuild/cli').then(m => m.cli.phoneNotifications())" -- get --when hook.onStop
+Stop*30repo=bhuild/role=dispatcherforeignnode -e "import('rhachet-roles-bhuild/cli').then(m => m.cli.phoneNotifications())" -- get --when hook.onStop
+# SessionStart · * · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/sessionstart.notify-permissions.sh
+SessionStart*10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/sessionstart.notify-permissions.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/sessionstart.notify-permissions.sh
+# SessionStart · * · 45s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/sessionstart.git-pull-watch.sh
+SessionStart*45repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/sessionstart.git-pull-watch.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/sessionstart.git-pull-watch.sh
+# SessionStart · PostCompact · 30s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/postcompact.trust-but-verify.sh
+SessionStartPostCompact30repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/postcompact.trust-but-verify.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/postcompact.trust-but-verify.sh
+# PreToolUse · Bash · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-test-background.sh
+PreToolUseBash10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-test-background.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-test-background.shbefore
+# PreToolUse · Bash · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-sedreplace-special-chars.sh
+PreToolUseBash10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-sedreplace-special-chars.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-sedreplace-special-chars.shbefore
+# PreToolUse · Bash · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-suspicious-shell-syntax.sh
+PreToolUseBash10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-suspicious-shell-syntax.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-suspicious-shell-syntax.shbefore
+# PreToolUse · Bash · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-stderr-redirect.sh
+PreToolUseBash10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-stderr-redirect.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-stderr-redirect.shbefore
+# PreToolUse · Write|Edit · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-terms.gerunds.sh
+PreToolUseWrite|Edit10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-terms.gerunds.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-terms.gerunds.shbefore
+# PreToolUse · Write|Edit · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-terms.blocklist.sh
+PreToolUseWrite|Edit10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-terms.blocklist.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-terms.blocklist.shbefore
+# PreToolUse · Bash · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.check-permissions.sh
+PreToolUseBash10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.check-permissions.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.check-permissions.shbefore
+# PreToolUse · Write|Edit|Read|Bash · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-tmp-writes.sh
+PreToolUseWrite|Edit|Read|Bash10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-tmp-writes.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-tmp-writes.shbefore
+# PreToolUse · Write|Edit|Read · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-shouted-readme.sh
+PreToolUseWrite|Edit|Read10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-shouted-readme.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-shouted-readme.shbefore
+# PreToolUse · Write|Edit|Read|NotebookEdit|Grep|Glob|Bash · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-cross-repo-access.sh
+PreToolUseWrite|Edit|Read|NotebookEdit|Grep|Glob|Bash10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-cross-repo-access.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-cross-repo-access.shbefore
+# PreToolUse · EnterPlanMode · 10s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-planmode.sh
+PreToolUseEnterPlanMode10repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-planmode.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/pretooluse.forbid-planmode.shbefore
+# PreToolUse · WebFetch · 60s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/posttooluse.guardBorder.onWebfetch.sh
+PreToolUseWebFetch60repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/posttooluse.guardBorder.onWebfetch.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/posttooluse.guardBorder.onWebfetch.shafter
+# Stop · * · 30s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/stop.git-package-patch.sh
+Stop*30repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/stop.git-package-patch.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/stop.git-package-patch.sh
+# UserPromptSubmit · * · 15s · repo=ehmpathy/role=mechanic · bash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/userpromptsubmit.git-pull-watch.sh
+UserPromptSubmit*15repo=ehmpathy/role=mechanicshell.agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/userpromptsubmit.git-pull-watch.shbash .agent/repo=ehmpathy/role=mechanic/inits/claude.hooks/userpromptsubmit.git-pull-watch.sh
+# SessionStart · * · 10s · repo=bhrain/role=achiever · ./node_modules/.bin/rhx goal.triage.next --when hook.onBoot
+SessionStart*10repo=bhrain/role=achieverrhx-skill.agent/repo=bhrain/role=achiever/skills/goal.triage.next.sh🪨 run solid skill repo=bhrain/role=achiever/skill=goal.triage.next--skillgoal.triage.next--whenhook.onBoot./node_modules/.bin/rhx goal.triage.next --when hook.onBoot
+# PreToolUse · Read|Write|Edit|Bash · 5s · repo=bhrain/role=achiever · ./node_modules/.bin/rhx goal.guard
+PreToolUseRead|Write|Edit|Bash5repo=bhrain/role=achieverrhx-skill.agent/repo=bhrain/role=achiever/skills/goal.guard.sh🪨 run solid skill repo=bhrain/role=achiever/skill=goal.guard--skillgoal.guard./node_modules/.bin/rhx goal.guardbefore
+# UserPromptSubmit · * · 5s · repo=bhrain/role=achiever · ./node_modules/.bin/rhx goal.triage.infer --when hook.onTalk
+UserPromptSubmit*5repo=bhrain/role=achieverrhx-skill.agent/repo=bhrain/role=achiever/skills/goal.triage.infer.sh🪨 run solid skill repo=bhrain/role=achiever/skill=goal.triage.infer--skillgoal.triage.infer--whenhook.onTalk./node_modules/.bin/rhx goal.triage.infer --when hook.onTalk
+# PreToolUse · Write|Edit|Bash · 5s · repo=bhrain/role=learner · ./node_modules/.bin/rhx memory.guard --mode hook
+PreToolUseWrite|Edit|Bash5repo=bhrain/role=learnerrhx-skill.agent/repo=bhrain/role=learner/skills/memory.guard.sh🪨 run solid skill repo=bhrain/role=learner/skill=memory.guard--skillmemory.guard--modehook./node_modules/.bin/rhx memory.guard --mode hookbefore
+# Stop · * · 5s · repo=bhrain/role=telepath · ./node_modules/.bin/rhx elucidate.summary --when hook.onStop
+Stop*5repo=bhrain/role=telepathrhx-skill.agent/repo=bhrain/role=telepath/skills/elucidate.summary.sh🪨 run solid skill repo=bhrain/role=telepath/skill=elucidate.summary--skillelucidate.summary--whenhook.onStop./node_modules/.bin/rhx elucidate.summary --when hook.onStop
+# Stop · * · 60s · repo=.this/role=any · ./node_modules/.bin/rhachet roles cost --all --when hook.onStop
+Stop*60repo=.this/role=anyforeign./node_modules/.bin/rhachet roles cost --all --when hook.onStop

@@ -3,7 +3,7 @@ import {
   type TypeDefinition,
   type TypeDefinitionOfQueryTableReference,
   TypeDefinitionReference,
-} from '@src/domain.objects';
+} from '@/src/domain.objects';
 
 import { defineTypescriptTypeFromDataTypeArray } from './defineTypescriptTypeFromDataTypeArray';
 import { defineTypescriptTypeFromReference } from './defineTypescriptTypeFromReference/defineTypescriptTypeFromReference';

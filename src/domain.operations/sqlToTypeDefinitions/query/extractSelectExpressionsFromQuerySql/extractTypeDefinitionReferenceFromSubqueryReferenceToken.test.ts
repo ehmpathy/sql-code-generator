@@ -1,5 +1,5 @@
-import { TypeDefinitionReference } from '@src/domain.objects';
-import { SqlSubqueryReference } from '@src/domain.objects/SqlSubqueryReference';
+import { TypeDefinitionReference } from '@/src/domain.objects';
+import { SqlSubqueryReference } from '@/src/domain.objects/SqlSubqueryReference';
 
 import { extractTypeDefinitionReferenceFromSubqueryReferenceToken } from './extractTypeDefinitionReferenceFromSubqueryReferenceToken';
 

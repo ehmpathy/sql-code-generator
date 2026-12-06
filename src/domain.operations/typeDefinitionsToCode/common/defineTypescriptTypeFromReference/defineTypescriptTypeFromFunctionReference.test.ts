@@ -1,4 +1,4 @@
-import { TypeDefinitionReference } from '@src/domain.objects/TypeDefinitionReference';
+import { TypeDefinitionReference } from '@/src/domain.objects/TypeDefinitionReference';
 
 import { defineTypescriptTypeFromFunctionReference } from './defineTypescriptTypeFromFunctionReference';
 

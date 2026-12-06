@@ -1,7 +1,7 @@
-import { ResourceType, type TypeDefinition } from '@src/domain.objects';
-import type { TypeDefinitionOfResourceView } from '@src/domain.objects/TypeDefinitionOfResourceView';
-import { castResourceNameToTypescriptTypeName } from '@src/domain.operations/typeDefinitionsToCode/common/castResourceNameToTypescriptTypeName';
-import { defineTypescriptTypeFromReference } from '@src/domain.operations/typeDefinitionsToCode/common/defineTypescriptTypeFromReference/defineTypescriptTypeFromReference';
+import { ResourceType, type TypeDefinition } from '@/src/domain.objects';
+import type { TypeDefinitionOfResourceView } from '@/src/domain.objects/TypeDefinitionOfResourceView';
+import { castResourceNameToTypescriptTypeName } from '@/src/domain.operations/typeDefinitionsToCode/common/castResourceNameToTypescriptTypeName';
+import { defineTypescriptTypeFromReference } from '@/src/domain.operations/typeDefinitionsToCode/common/defineTypescriptTypeFromReference/defineTypescriptTypeFromReference';
 
 export const defineTypescriptTypesForView = ({
   definition,

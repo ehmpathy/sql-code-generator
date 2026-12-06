@@ -7,10 +7,8 @@
 #
 # never exclude prod dependencies — you'd ship cycles to consumers
 exclude:
-  # node_modules cycles are external packages (oclif, etc.) — cannot fix
-  # these cycles ship with the dependencies regardless of our detection
-  - node_modules
   # intentional mutual recursion for nested subquery extraction
   # extractTypeDefinitionReferenceFromSubqueryReferenceToken calls
   # extractSelectExpressionsFromQuerySql recursively
-  - extractSelectExpressionsFromQuerySql
+  # scoped to the one file, never the dir name, so the rest of the dir stays checked
+  - extractSelectExpressionsFromQuerySql/extractSelectExpressionsFromQuerySql.ts$

@@ -4,9 +4,9 @@ import {
   DataType,
   TypeDefinitionOfResourceColumn,
   TypeDefinitionOfResourceTable,
-} from '@src/domain.objects';
-import { extractDataTypeFromColumnOrArgumentDefinitionSql } from '@src/domain.operations/sqlToTypeDefinitions/resource/common/extractDataTypeFromColumnOrArgumentDefinitionSql';
-import { extractTypeDefinitionFromTableSql } from '@src/domain.operations/sqlToTypeDefinitions/resource/table/extractTypeDefinitionFromTableSql';
+} from '@/src/domain.objects';
+import { extractDataTypeFromColumnOrArgumentDefinitionSql } from '@/src/domain.operations/sqlToTypeDefinitions/resource/common/extractDataTypeFromColumnOrArgumentDefinitionSql';
+import { extractTypeDefinitionFromTableSql } from '@/src/domain.operations/sqlToTypeDefinitions/resource/table/extractTypeDefinitionFromTableSql';
 
 /*
   note: functions only return _one_ value, unnamed

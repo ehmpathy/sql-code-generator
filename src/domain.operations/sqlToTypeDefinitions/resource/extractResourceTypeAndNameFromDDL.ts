@@ -1,4 +1,4 @@
-import { ResourceType } from '@src/domain.objects';
+import { ResourceType } from '@/src/domain.objects';
 
 // TODO: generalize to other databases with adapter pattern
 const MYSQL_TYPE_NAME_CAPTURE_REGEX =

@@ -1,7 +1,7 @@
 import strip from 'sql-strip-comments';
 
-import { TypeDefinitionOfQueryInputVariable } from '@src/domain.objects/TypeDefinitionOfQueryInputVariable';
-import { flattenSqlByReferencingAndTokenizingSubqueries } from '@src/domain.operations/sqlToTypeDefinitions/query/common/flattenSqlByReferencingAndTokenizingSubqueries';
+import { TypeDefinitionOfQueryInputVariable } from '@/src/domain.objects/TypeDefinitionOfQueryInputVariable';
+import { flattenSqlByReferencingAndTokenizingSubqueries } from '@/src/domain.operations/sqlToTypeDefinitions/query/common/flattenSqlByReferencingAndTokenizingSubqueries';
 
 import { extractInputVariableTokensFromQuerySql } from './extractInputVariableTokensFromQuerySql';
 import { extractTypeDefinitionFromInputVariableSql } from './extractTypeDefinitionFromInputVariableSql';

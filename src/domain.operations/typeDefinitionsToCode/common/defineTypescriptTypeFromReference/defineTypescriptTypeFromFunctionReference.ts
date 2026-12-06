@@ -1,6 +1,6 @@
-import { ResourceType } from '@src/domain.objects';
-import type { TypeDefinitionReference } from '@src/domain.objects/TypeDefinitionReference';
-import { castResourceNameToTypescriptTypeName } from '@src/domain.operations/typeDefinitionsToCode/common/castResourceNameToTypescriptTypeName';
+import { ResourceType } from '@/src/domain.objects';
+import type { TypeDefinitionReference } from '@/src/domain.objects/TypeDefinitionReference';
+import { castResourceNameToTypescriptTypeName } from '@/src/domain.operations/typeDefinitionsToCode/common/castResourceNameToTypescriptTypeName';
 
 export const defineTypescriptTypeFromFunctionReference = ({
   reference,

@@ -1,5 +1,5 @@
-import { GeneratorConfig } from '@src/domain.objects';
-import { getAllPathsMatchingGlobs } from '@src/domain.operations/config/getConfig/getAllPathsMatchingGlobs/getAllPathsMatchingGlobs';
+import { GeneratorConfig } from '@/src/domain.objects';
+import { getAllPathsMatchingGlobs } from '@/src/domain.operations/config/getConfig/getAllPathsMatchingGlobs/getAllPathsMatchingGlobs';
 
 import {
   DeclarationType,

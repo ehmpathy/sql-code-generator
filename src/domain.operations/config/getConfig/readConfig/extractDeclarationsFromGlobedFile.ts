@@ -1,7 +1,7 @@
 import { UnexpectedCodePathError } from 'helpful-errors';
 
-import { QueryDeclaration, ResourceDeclaration } from '@src/domain.objects';
-import { extractSqlFromFile } from '@src/domain.operations/common/extractSqlFromFile';
+import { QueryDeclaration, ResourceDeclaration } from '@/src/domain.objects';
+import { extractSqlFromFile } from '@/src/domain.operations/common/extractSqlFromFile';
 
 export enum DeclarationType {
   QUERY = 'QUERY',

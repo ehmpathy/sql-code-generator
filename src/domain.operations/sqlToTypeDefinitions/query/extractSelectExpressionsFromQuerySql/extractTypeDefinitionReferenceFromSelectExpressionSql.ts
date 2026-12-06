@@ -1,6 +1,6 @@
-import type { SqlSubqueryReference } from '@src/domain.objects/SqlSubqueryReference';
-import { TypeDefinitionReference } from '@src/domain.objects/TypeDefinitionReference';
-import { throwErrorIfTableReferencePathImpliesTable } from '@src/domain.operations/sqlToTypeDefinitions/query/common/throwErrorIfTableReferencePathImpliesTable';
+import type { SqlSubqueryReference } from '@/src/domain.objects/SqlSubqueryReference';
+import { TypeDefinitionReference } from '@/src/domain.objects/TypeDefinitionReference';
+import { throwErrorIfTableReferencePathImpliesTable } from '@/src/domain.operations/sqlToTypeDefinitions/query/common/throwErrorIfTableReferencePathImpliesTable';
 
 import { extractTypeDefinitionReferenceFromSubqueryReferenceToken } from './extractTypeDefinitionReferenceFromSubqueryReferenceToken';
 

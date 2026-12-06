@@ -1,6 +1,6 @@
 import chalk from 'chalk';
 
-import { readConfig } from '@src/domain.operations/config/getConfig/readConfig';
+import { readConfig } from '@/src/domain.operations/config/getConfig/readConfig';
 
 import { defineTypescriptQueryFunctionsFileCodeFromTypeDefinitions } from './defineTypescriptQueryFunctionsFileCodeFromTypeDefinitions/defineTypescriptQueryFunctionsFileCodeFromTypeDefinitions';
 import { defineTypescriptTypesFileCodeFromTypeDefinitions } from './defineTypescriptTypesFileCodeFromTypeDefinition/defineTypescriptTypesFileCodeFromTypeDefinition';

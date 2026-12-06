@@ -1,0 +1,77 @@
+name: guard
+description: pass only when every suite job passed or was skipped; on a red, name each job that did not
+
+# .what = the verdict branch protection pins (with pullreq-title)
+# .why  = protection that names inner jobs strands every upgrade pr whose jobs were renamed;
+#         one stable guard decouples protection from job names, so a rename is free
+# .note = the guard is a verdict, never a test: it reads the suite's roll-up and each job's
+#         exported result, and passes only when the suite passed and no job failed or was
+#         cancelled. a skipped job (e.g. an acceptance suite the repo lacks) is a pass
+
+inputs:
+  suite-result:
+    description: the suite's roll-up result (needs.suite.result)
+    required: true
+  suite-job-results:
+    description: the suite's per-job results, as json (toJSON(needs.suite.outputs))
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: require every suite job to pass, or name each that did not
+      shell: bash
+      env:
+        SUITE_RESULT: ${{ inputs.suite-result }}
+        SUITE_JOB_RESULTS: ${{ inputs.suite-job-results }}
+      run: |
+        # name each job that failed or was cancelled, as `suite / <job>: <result>` (a null outputs reads as none)
+        JOBS_NOT_PASSED=$(printf '%s' "$SUITE_JOB_RESULTS" | jq -r '(. // {}) | to_entries[] | select(.value == "failure" or .value == "cancelled") | "suite / \(.key | sub("^result-"; "")): \(.value)"')
+        JOB_RESULT_COUNT=$(printf '%s' "$SUITE_JOB_RESULTS" | jq '(. // {}) | length')
+
+        # a red that names no job, or that a green roll-up seems to contradict, says why, in the summary and the log alike
+        RED_WHY=""
+        if [ "$SUITE_RESULT" != "success" ] && [ -z "$JOBS_NOT_PASSED" ] && [ "$JOB_RESULT_COUNT" -eq 0 ]; then RED_WHY="no job result reached the guard"; fi
+        if [ "$SUITE_RESULT" != "success" ] && [ -z "$JOBS_NOT_PASSED" ] && [ "$JOB_RESULT_COUNT" -gt 0 ]; then RED_WHY="every job result reads passed or skipped, yet the suite failed (a step outside the jobs)"; fi
+        if [ "$SUITE_RESULT" = "success" ] && [ -n "$JOBS_NOT_PASSED" ]; then RED_WHY="the roll-up reads success, yet a job named above did not pass; a named red job wins over the roll-up"; fi
+
+        # report the verdict in the run summary, so the reviewer reads it in one click
+        {
+          echo "## guard"
+          echo ""
+          echo "- roll-up: $SUITE_RESULT"
+          if [ -n "$JOBS_NOT_PASSED" ]; then printf '%s\n' "$JOBS_NOT_PASSED" | sed 's/^/- /'; fi
+          if [ -n "$RED_WHY" ]; then echo "- $RED_WHY"; fi
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        # warn on a roll-up that carried no job result: the names only explain a red, so their absence never vetoes a green
+        if [ "$JOB_RESULT_COUNT" -eq 0 ]; then
+          echo "::warning title=guard::no job result reached the guard; check that .test.yml exports a result-<job> output per job"
+        fi
+
+        # pass when the suite passed and no job result reads failed or cancelled (a named red job wins over the roll-up)
+        # a green claims only what reached the guard: with no job result, it claims the roll-up alone
+        if [ "$SUITE_RESULT" = "success" ] && [ -z "$JOBS_NOT_PASSED" ] && [ "$JOB_RESULT_COUNT" -eq 0 ]; then
+          echo "✨ the suite rolled up as success; no job result reached the guard to name"
+          exit 0
+        fi
+        if [ "$SUITE_RESULT" = "success" ] && [ -z "$JOBS_NOT_PASSED" ]; then
+          echo "✨ every suite job passed or was skipped"
+          exit 0
+        fi
+
+        # halt, and name each job that did not pass; with none named, the fix points at the run
+        FIX_HINT="open the job named above in that run; fix its cause and push, or, for a flake or a cache halt, rerun the failed jobs"
+        if [ -z "$JOBS_NOT_PASSED" ]; then FIX_HINT="open the suite jobs in that run and find the step that failed; fix its cause and push, or, for a flake, rerun the failed jobs"; fi
+        # a job that was only cancelled has no cause of its own to fix, so the rerun leads
+        case "$JOBS_NOT_PASSED" in
+          *': failure'*) ;;
+          ?*) FIX_HINT="rerun the cancelled jobs in that run; if a cancel recurs, open the job named above to see what cancelled it" ;;
+        esac
+        echo "✋ ConstraintError: the suite did not pass"
+        echo "   ├─ roll-up: $SUITE_RESULT"
+        if [ -n "$JOBS_NOT_PASSED" ]; then printf '%s\n' "$JOBS_NOT_PASSED" | sed 's/^/   ├─ /'; fi
+        if [ -n "$RED_WHY" ]; then echo "   ├─ $RED_WHY"; fi
+        echo "   ├─ run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        echo "   └─ fix: $FIX_HINT"
+        exit 1

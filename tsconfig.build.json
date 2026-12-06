@@ -2,7 +2,10 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "rootDir": "src",
-    "incremental": false
+    "incremental": false,
+    "paths": {
+      "@/src/*": ["./src/*"] // the `@/` alias, narrowed to a target inside rootDir, so tsc-alias rewrites it in dist
+    }
   },
   "include": [
     "src/**/*.ts",
@@ -13,6 +16,6 @@
     "**/*.test.js",
     "**/.test/**/*",
     "**/.scratch/**/*",
-    "**/__test*__/**/*" // todo: deprecate this pattern in favor of .test
+    "**/__test*__/**/*" // legacy dunder test dirs; new test assets live under .test
   ]
 }

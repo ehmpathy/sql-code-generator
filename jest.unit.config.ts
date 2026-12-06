@@ -9,6 +9,10 @@ process.env.TZ = 'UTC';
 // ensure tests run like on local machines, so snapshots are equal on local && cicd
 process.env.FORCE_COLOR = 'true';
 
+// this checkout's root as a regex, escaped: jest pastes `<rootDir>` into a pattern raw, so a `(` or
+// `+` in the path would break an anchor and let `.agent/` and `.temp/` suites run again
+const rootDirPattern = __dirname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // https://jestjs.io/docs/configuration
 const config: Config = {
   verbose: true,
@@ -19,7 +23,7 @@ const config: Config = {
   testEnvironment: 'node',
   moduleFileExtensions: ['js', 'ts'],
   moduleNameMapper: {
-    '^@src/(.*)$': '<rootDir>/src/$1',
+    '^@/(.*)$': '<rootDir>/$1',
   },
   transform: {
     '^.+\\.(t|j)sx?$': '@swc/jest',
@@ -30,13 +34,31 @@ const config: Config = {
   ],
   testMatch: [
     // note: order matters
-    '**/*.test.ts',
+    '**/*.test.ts', // also matches the `._.unit.test` kind seam
     '!**/*.acceptance.test.ts',
     '!**/*.integration.test.ts',
+    '!**/*.evaluation.test.ts',
+    '!**/*._.acpt.test.ts',
+    '!**/*._.intg.test.ts',
+    '!**/*._.eval.test.ts',
+    '!**/.agent/.actors/**', // rhachet host-local state; holds a scratch clone of this repo, whose suites are not ours
     '!**/.agent/.cache/**',
     '!**/.yalc/**',
   ],
+  // skip `.agent/` but for `.agent/repo=.this/`: rhachet roles, host-local clones, and the rmsafe trash
+  // live there; a test there would run as ours, and a snapshot there would read as obsolete (the haste
+  // map scans it). `.agent/repo=.this/` holds this repo's own skills and suites, so those run.
+  // skip `.temp/` too: scratch clones live there
+  testPathIgnorePatterns: ['/node_modules/', `${rootDirPattern}/\\.agent/(?!repo=\\.this(/|$))`, `${rootDirPattern}/\\.temp/`],
+  modulePathIgnorePatterns: [`${rootDirPattern}/\\.agent/(?!repo=\\.this(/|$))`, `${rootDirPattern}/\\.temp/`],
   setupFilesAfterEnv: ['./jest.unit.env.ts'],
+
+  // reclaim every temp dir genTempDir made this run (test-fns autoprune; needs test-fns >=1.16,
+  // the floor is 1.17). jest needs BOTH keys -- globalSetup stamps the run, globalTeardown reclaims
+  // its dirs. one key without the other stamps and never reclaims, a half-wired state test-fns itself
+  // detects + reports at runtime.
+  globalSetup: 'test-fns/autoprune.setup.jest',
+  globalTeardown: 'test-fns/autoprune.teardown.jest',
 
   // use 50% of threads to leave headroom for other processes
   maxWorkers: '50%', // https://stackoverflow.com/questions/71287710/why-does-jest-run-faster-with-maxworkers-50

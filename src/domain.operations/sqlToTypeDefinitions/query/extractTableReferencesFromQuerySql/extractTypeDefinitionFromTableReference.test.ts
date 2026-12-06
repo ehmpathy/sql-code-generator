@@ -1,4 +1,4 @@
-import { TypeDefinitionOfQueryTableReference } from '@src/domain.objects';
+import { TypeDefinitionOfQueryTableReference } from '@/src/domain.objects';
 
 import { extractTypeDefinitionFromTableReference } from './extractTypeDefinitionFromTableReference';
 

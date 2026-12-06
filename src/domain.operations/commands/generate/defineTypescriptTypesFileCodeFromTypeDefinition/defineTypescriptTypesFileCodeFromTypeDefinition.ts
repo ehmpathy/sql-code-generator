@@ -1,5 +1,5 @@
-import type { TypeDefinition } from '@src/domain.objects';
-import { getTypescriptTypesFromTypeDefinition } from '@src/domain.operations/typeDefinitionsToCode/getTypescriptTypesFromTypeDefinition';
+import type { TypeDefinition } from '@/src/domain.objects';
+import { getTypescriptTypesFromTypeDefinition } from '@/src/domain.operations/typeDefinitionsToCode/getTypescriptTypesFromTypeDefinition';
 
 const typeDefinitionSortOrder = [
   'TypeDefinitionOfResourceTable',

@@ -1,6 +1,9 @@
 import chalk from 'chalk';
 
-import { mkdir, writeFile } from '@src/domain.operations/commands/utils/fileIO';
+import {
+  mkdir,
+  writeFile,
+} from '@/src/domain.operations/commands/utils/fileIO';
 
 export const saveCode = async ({
   rootDir,

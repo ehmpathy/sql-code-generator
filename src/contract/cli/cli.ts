@@ -1,6 +1,6 @@
 import { Command } from 'commander';
 
-import { generate } from '@src/domain.operations/commands/generate/generate';
+import { generate } from '@/src/domain.operations/commands/generate/generate';
 
 const program = new Command();
 

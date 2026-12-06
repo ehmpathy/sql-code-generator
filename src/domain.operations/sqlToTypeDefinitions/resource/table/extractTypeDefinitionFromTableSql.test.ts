@@ -1,4 +1,4 @@
-import { extractSqlFromFile } from '@src/domain.operations/common/extractSqlFromFile';
+import { extractSqlFromFile } from '@/src/domain.operations/common/extractSqlFromFile';
 
 import { extractTypeDefinitionFromTableSql } from './extractTypeDefinitionFromTableSql';
 

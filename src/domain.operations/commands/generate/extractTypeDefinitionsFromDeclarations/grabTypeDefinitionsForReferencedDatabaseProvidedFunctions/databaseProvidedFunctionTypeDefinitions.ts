@@ -3,7 +3,7 @@ import {
   DataType,
   TypeDefinitionOfResourceFunction,
   TypeDefinitionOfResourceInput,
-} from '@src/domain.objects';
+} from '@/src/domain.objects';
 
 const ANY_TRUTHY = [
   DataType.STRING,

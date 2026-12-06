@@ -1,5 +1,5 @@
-import { uuid } from '@src/deps';
-import { SqlSubqueryReference } from '@src/domain.objects/SqlSubqueryReference';
+import { uuid } from '@/src/deps';
+import { SqlSubqueryReference } from '@/src/domain.objects/SqlSubqueryReference';
 
 import { getTokenForSqlSubqueryReference } from './getTokenForSubqueryReference';
 

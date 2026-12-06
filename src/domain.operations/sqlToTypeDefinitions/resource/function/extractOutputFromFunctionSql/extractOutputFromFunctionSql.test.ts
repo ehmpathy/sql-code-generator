@@ -1,5 +1,5 @@
-import { DataType, TypeDefinitionOfResourceTable } from '@src/domain.objects';
-import { extractSqlFromFile } from '@src/domain.operations/common/extractSqlFromFile';
+import { DataType, TypeDefinitionOfResourceTable } from '@/src/domain.objects';
+import { extractSqlFromFile } from '@/src/domain.operations/common/extractSqlFromFile';
 
 import { extractOutputFromFunctionSql } from './extractOutputFromFunctionSql';
 

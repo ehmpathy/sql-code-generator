@@ -1,7 +1,7 @@
-import { DataType } from '@src/domain.objects';
-import { TypeDefinitionOfQueryInputVariable } from '@src/domain.objects/TypeDefinitionOfQueryInputVariable';
-import { TypeDefinitionReference } from '@src/domain.objects/TypeDefinitionReference';
-import { throwErrorIfTableReferencePathImpliesTable } from '@src/domain.operations/sqlToTypeDefinitions/query/common/throwErrorIfTableReferencePathImpliesTable';
+import { DataType } from '@/src/domain.objects';
+import { TypeDefinitionOfQueryInputVariable } from '@/src/domain.objects/TypeDefinitionOfQueryInputVariable';
+import { TypeDefinitionReference } from '@/src/domain.objects/TypeDefinitionReference';
+import { throwErrorIfTableReferencePathImpliesTable } from '@/src/domain.operations/sqlToTypeDefinitions/query/common/throwErrorIfTableReferencePathImpliesTable';
 
 const REGEXP_TOKEN_WITH_OPTIONAL_TYPECAST = (token: string) =>
   `${token}(?:\\:\\:\\w+(?:\\[\\])?)?`;

@@ -5,7 +5,7 @@ import {
   type TypeDefinitionOfResourceFunction,
   TypeDefinitionOfResourceView,
   TypeDefinitionReference,
-} from '@src/domain.objects';
+} from '@/src/domain.objects';
 
 import { DATABASE_PROVIDED_FUNCTION_TYPE_DEFINITIONS } from './databaseProvidedFunctionTypeDefinitions';
 

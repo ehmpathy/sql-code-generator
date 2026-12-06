@@ -10,7 +10,7 @@ describe('defineTypescriptQueryFunctionForQuery', () => {
       'SqlQueryUpsertImageInput',
       'SqlQueryUpsertImageOutput',
     ]);
-    expect(imports.queryNameAlias).toEqual('sqlQueryUpsertImageSql'); // i.e., import { query as sqlQueryUpsertImageSql } from '@src/domain.operations/typeDefinitionsToCode/rel/path/to/query';
+    expect(imports.queryNameAlias).toEqual('sqlQueryUpsertImageSql'); // i.e., import { query as sqlQueryUpsertImageSql } from '@/src/domain.operations/typeDefinitionsToCode/rel/path/to/query';
     expect(code).toMatchSnapshot();
   });
 });
