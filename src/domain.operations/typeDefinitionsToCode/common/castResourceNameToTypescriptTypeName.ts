@@ -1,6 +1,6 @@
 import { pascalCase } from 'pascal-case';
 
-import type { ResourceType } from '@src/domain.objects';
+import type { ResourceType } from '@/src/domain.objects';
 
 export const castResourceNameToTypescriptTypeName = ({
   name,

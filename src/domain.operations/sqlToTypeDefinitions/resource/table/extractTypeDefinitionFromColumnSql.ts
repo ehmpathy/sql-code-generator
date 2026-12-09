@@ -1,5 +1,5 @@
-import { DataType, TypeDefinitionOfResourceColumn } from '@src/domain.objects';
-import { extractDataTypeFromColumnOrArgumentDefinitionSql } from '@src/domain.operations/sqlToTypeDefinitions/resource/common/extractDataTypeFromColumnOrArgumentDefinitionSql';
+import { DataType, TypeDefinitionOfResourceColumn } from '@/src/domain.objects';
+import { extractDataTypeFromColumnOrArgumentDefinitionSql } from '@/src/domain.operations/sqlToTypeDefinitions/resource/common/extractDataTypeFromColumnOrArgumentDefinitionSql';
 
 export const extractTypeDefinitionFromColumnSql = ({
   sql,

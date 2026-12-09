@@ -1,6 +1,6 @@
 import strip from 'sql-strip-comments';
 
-import { castCommasInParensToPipesForTokenSafety } from '@src/domain.operations/sqlToTypeDefinitions/resource/common/castCommasInParensToPipesForTokenSafety';
+import { castCommasInParensToPipesForTokenSafety } from '@/src/domain.operations/sqlToTypeDefinitions/resource/common/castCommasInParensToPipesForTokenSafety';
 
 import { extractTypeDefinitionFromFunctionInputSql } from './extractTypeDefinitionFromFunctionInputSql';
 

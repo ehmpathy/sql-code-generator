@@ -1,10 +1,10 @@
 import {
   ResourceType,
   TypeDefinitionOfResourceTable,
-} from '@src/domain.objects';
-import type { TypeDefinitionOfResourceFunction } from '@src/domain.objects/TypeDefinitionOfResourceFunction';
-import { castResourceNameToTypescriptTypeName } from '@src/domain.operations/typeDefinitionsToCode/common/castResourceNameToTypescriptTypeName';
-import { defineTypescriptTypesForTable } from '@src/domain.operations/typeDefinitionsToCode/resource/table/defineTypescriptTypesForTable';
+} from '@/src/domain.objects';
+import type { TypeDefinitionOfResourceFunction } from '@/src/domain.objects/TypeDefinitionOfResourceFunction';
+import { castResourceNameToTypescriptTypeName } from '@/src/domain.operations/typeDefinitionsToCode/common/castResourceNameToTypescriptTypeName';
+import { defineTypescriptTypesForTable } from '@/src/domain.operations/typeDefinitionsToCode/resource/table/defineTypescriptTypesForTable';
 
 export const defineTypescriptTypesForFunction = ({
   definition,

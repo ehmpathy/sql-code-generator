@@ -1,4 +1,4 @@
-import { TypeDefinitionOfResourceFunction } from '@src/domain.objects/TypeDefinitionOfResourceFunction';
+import { TypeDefinitionOfResourceFunction } from '@/src/domain.objects/TypeDefinitionOfResourceFunction';
 
 import { extractInputsFromFunctionSql } from './extractInputsFromFunctionSql/extractInputsFromFunctionSql';
 import { extractOutputFromFunctionSql } from './extractOutputFromFunctionSql/extractOutputFromFunctionSql';

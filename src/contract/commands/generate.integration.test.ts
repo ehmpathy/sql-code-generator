@@ -1,4 +1,4 @@
-import { generate } from '@src/domain.operations/commands/generate/generate';
+import { generate } from '@/src/domain.operations/commands/generate/generate';
 
 describe('generate', () => {
   it('should generate code for valid config and sql with both types and query functions', async () => {

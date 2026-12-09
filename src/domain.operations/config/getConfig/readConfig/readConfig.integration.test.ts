@@ -1,5 +1,5 @@
-import { GeneratorConfig } from '@src/domain.objects';
-import { TEST_ASSETS_ROOT_DIR } from '@src/domain.operations/.test.assets/directory';
+import { GeneratorConfig } from '@/src/domain.objects';
+import { TEST_ASSETS_ROOT_DIR } from '@/src/domain.operations/.test.assets/directory';
 
 import { readConfig } from './readConfig';
 

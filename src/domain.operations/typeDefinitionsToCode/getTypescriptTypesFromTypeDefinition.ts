@@ -4,7 +4,7 @@ import {
   TypeDefinitionOfResourceFunction,
   TypeDefinitionOfResourceTable,
   TypeDefinitionOfResourceView,
-} from '@src/domain.objects';
+} from '@/src/domain.objects';
 
 import { defineTypescriptTypesForQuery } from './query/defineTypescriptTypesForQuery';
 import { defineTypescriptTypesForFunction } from './resource/function/defineTypescriptTypesForFunction';

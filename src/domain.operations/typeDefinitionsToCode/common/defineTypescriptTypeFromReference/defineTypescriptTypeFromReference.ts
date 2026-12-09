@@ -1,8 +1,8 @@
 import type {
   TypeDefinition,
   TypeDefinitionOfQueryTableReference,
-} from '@src/domain.objects';
-import type { TypeDefinitionReference } from '@src/domain.objects/TypeDefinitionReference';
+} from '@/src/domain.objects';
+import type { TypeDefinitionReference } from '@/src/domain.objects/TypeDefinitionReference';
 
 import { defineTypescriptTypeFromFunctionReference } from './defineTypescriptTypeFromFunctionReference';
 import { defineTypescriptTypeFromTableReference } from './defineTypescriptTypeFromTableReference';

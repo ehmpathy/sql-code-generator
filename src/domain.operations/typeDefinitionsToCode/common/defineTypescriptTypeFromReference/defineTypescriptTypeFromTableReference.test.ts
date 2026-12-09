@@ -4,8 +4,8 @@ import {
   TypeDefinitionOfResourceFunction,
   TypeDefinitionOfResourceTable,
   TypeDefinitionOfResourceView,
-} from '@src/domain.objects';
-import { TypeDefinitionReference } from '@src/domain.objects/TypeDefinitionReference';
+} from '@/src/domain.objects';
+import { TypeDefinitionReference } from '@/src/domain.objects/TypeDefinitionReference';
 
 import { defineTypescriptTypeFromTableReference } from './defineTypescriptTypeFromTableReference';
 

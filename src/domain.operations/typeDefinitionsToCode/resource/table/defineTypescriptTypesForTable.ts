@@ -1,9 +1,9 @@
 import {
   ResourceType,
   type TypeDefinitionOfResourceTable,
-} from '@src/domain.objects';
-import { castResourceNameToTypescriptTypeName } from '@src/domain.operations/typeDefinitionsToCode/common/castResourceNameToTypescriptTypeName';
-import { defineTypescriptTypeFromDataTypeArray } from '@src/domain.operations/typeDefinitionsToCode/common/defineTypescriptTypeFromDataTypeArray';
+} from '@/src/domain.objects';
+import { castResourceNameToTypescriptTypeName } from '@/src/domain.operations/typeDefinitionsToCode/common/castResourceNameToTypescriptTypeName';
+import { defineTypescriptTypeFromDataTypeArray } from '@/src/domain.operations/typeDefinitionsToCode/common/defineTypescriptTypeFromDataTypeArray';
 
 export const defineTypescriptTypesForTable = ({
   definition,

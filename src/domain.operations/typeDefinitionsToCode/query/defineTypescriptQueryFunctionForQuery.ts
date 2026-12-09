@@ -1,6 +1,6 @@
 import { camelCase } from 'change-case';
 
-import { castQueryNameToTypescriptTypeName } from '@src/domain.operations/typeDefinitionsToCode/common/castQueryNameToTypescriptTypeName';
+import { castQueryNameToTypescriptTypeName } from '@/src/domain.operations/typeDefinitionsToCode/common/castQueryNameToTypescriptTypeName';
 
 export interface QueryFunctionDefinition {
   code: string;

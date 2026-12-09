@@ -1,6 +1,6 @@
-import { TypeDefinitionOfResourceTable } from '@src/domain.objects';
-import { extractSqlFromFile } from '@src/domain.operations/common/extractSqlFromFile';
-import { extractTypeDefinitionFromViewSql } from '@src/domain.operations/sqlToTypeDefinitions/resource/view/extractTypeDefinitionFromViewSql';
+import { TypeDefinitionOfResourceTable } from '@/src/domain.objects';
+import { extractSqlFromFile } from '@/src/domain.operations/common/extractSqlFromFile';
+import { extractTypeDefinitionFromViewSql } from '@/src/domain.operations/sqlToTypeDefinitions/resource/view/extractTypeDefinitionFromViewSql';
 
 import { defineTypescriptTypesForView } from './defineTypescriptTypesForView';
 

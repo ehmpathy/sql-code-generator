@@ -1,6 +1,6 @@
 import strip from 'sql-strip-comments';
 
-import { TypeDefinitionOfQuery } from '@src/domain.objects/TypeDefinitionOfQuery';
+import { TypeDefinitionOfQuery } from '@/src/domain.objects/TypeDefinitionOfQuery';
 
 import { extractInputVariablesFromQuerySql } from './extractInputVariablesFromQuerySql/extractInputVariablesFromQuerySql';
 import { extractSelectExpressionsFromQuerySql } from './extractSelectExpressionsFromQuerySql/extractSelectExpressionsFromQuerySql';

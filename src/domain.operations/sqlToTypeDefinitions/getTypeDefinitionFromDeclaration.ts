@@ -1,4 +1,4 @@
-import { QueryDeclaration, ResourceDeclaration } from '@src/domain.objects';
+import { QueryDeclaration, ResourceDeclaration } from '@/src/domain.objects';
 
 import { getTypeDefinitionFromQueryDeclaration } from './query/getTypeDefinitionFromQueryDeclaration';
 import { getTypeDefinitionFromResourceDeclaration } from './resource/getTypeDefinitionFromResourceDeclaration';

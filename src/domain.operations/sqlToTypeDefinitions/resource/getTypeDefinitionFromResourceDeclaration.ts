@@ -1,4 +1,4 @@
-import { type ResourceDeclaration, ResourceType } from '@src/domain.objects';
+import { type ResourceDeclaration, ResourceType } from '@/src/domain.objects';
 
 import { extractResourceTypeAndNameFromDDL } from './extractResourceTypeAndNameFromDDL';
 import { extractTypeDefinitionFromFunctionSql } from './function/extractTypeDefinitionFromFunctionSql';

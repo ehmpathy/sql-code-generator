@@ -1,4 +1,4 @@
-import type { GeneratorConfig } from '@src/domain.objects';
+import type { GeneratorConfig } from '@/src/domain.objects';
 
 import { readConfig } from './readConfig';
 

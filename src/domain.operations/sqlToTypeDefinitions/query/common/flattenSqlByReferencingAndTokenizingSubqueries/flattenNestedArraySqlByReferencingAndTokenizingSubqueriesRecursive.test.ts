@@ -1,5 +1,5 @@
-import { uuid } from '@src/deps';
-import { extractSqlFromFile } from '@src/domain.operations/common/extractSqlFromFile';
+import { uuid } from '@/src/deps';
+import { extractSqlFromFile } from '@/src/domain.operations/common/extractSqlFromFile';
 
 import { breakSqlIntoNestedSqlArraysAtParentheses } from './breakSqlIntoNestedSqlArraysAtParentheses';
 import { flattenNestedArraySqlByReferencingAndTokenizingSubqueriesRecursive } from './flattenNestedArraySqlByReferencingAndTokenizingSubqueriesRecursive';

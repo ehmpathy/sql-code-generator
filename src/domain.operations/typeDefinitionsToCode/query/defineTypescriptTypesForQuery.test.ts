@@ -2,9 +2,9 @@ import {
   TypeDefinitionOfResourceFunction,
   TypeDefinitionOfResourceTable,
   TypeDefinitionOfResourceView,
-} from '@src/domain.objects';
-import { extractSqlFromFile } from '@src/domain.operations/common/extractSqlFromFile';
-import { extractTypeDefinitionFromQuerySql } from '@src/domain.operations/sqlToTypeDefinitions/query/extractTypeDefinitionFromQuerySql';
+} from '@/src/domain.objects';
+import { extractSqlFromFile } from '@/src/domain.operations/common/extractSqlFromFile';
+import { extractTypeDefinitionFromQuerySql } from '@/src/domain.operations/sqlToTypeDefinitions/query/extractTypeDefinitionFromQuerySql';
 
 import { defineTypescriptTypesForQuery } from './defineTypescriptTypesForQuery';
 

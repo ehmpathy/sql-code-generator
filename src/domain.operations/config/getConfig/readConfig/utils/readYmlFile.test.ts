@@ -1,6 +1,6 @@
 import YAML from 'yaml';
 
-import { readFileAsync } from '@src/domain.operations/common/readFileAsync';
+import { readFileAsync } from '@/src/domain.operations/common/readFileAsync';
 
 import { readYmlFile } from './readYmlFile';
 

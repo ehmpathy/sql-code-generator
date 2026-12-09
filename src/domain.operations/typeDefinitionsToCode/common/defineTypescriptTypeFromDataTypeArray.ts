@@ -1,4 +1,4 @@
-import type { DataType } from '@src/domain.objects';
+import type { DataType } from '@/src/domain.objects';
 
 export const defineTypescriptTypeFromDataTypeArray = ({
   type,

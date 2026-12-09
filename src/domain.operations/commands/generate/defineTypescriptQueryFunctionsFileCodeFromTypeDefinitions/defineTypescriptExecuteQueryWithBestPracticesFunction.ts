@@ -1,4 +1,4 @@
-import { DatabaseLanguage } from '@src/domain.objects';
+import { DatabaseLanguage } from '@/src/domain.objects';
 
 export const defineTypescriptExecuteQueryWithBestPracticesFunction = ({
   language,

@@ -1,0 +1,21 @@
+name: report-slow-tests
+description: rank test files by wall-clock duration from a jest --json report, into the run summary
+
+# .what = the slow-test report each test shard runs after its jest pass
+# .why  = a tool that a workflow runs lives beside its action, never among the workflows; the
+#         workflows dir then holds only what github triggers
+
+inputs:
+  report:
+    description: path to the jest --json report
+    required: false
+    default: jest-results.json
+
+runs:
+  using: "composite"
+  steps:
+    - name: report slow tests
+      shell: bash
+      env:
+        REPORT: ${{ inputs.report }}
+      run: bash "$GITHUB_ACTION_PATH/report-slow-tests.sh" "$REPORT"

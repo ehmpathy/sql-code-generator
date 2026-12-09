@@ -1,4 +1,4 @@
-import type { SqlSubqueryReference } from '@src/domain.objects/SqlSubqueryReference';
+import type { SqlSubqueryReference } from '@/src/domain.objects/SqlSubqueryReference';
 
 export const getTokenForSqlSubqueryReference = ({
   reference,

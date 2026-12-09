@@ -1,4 +1,4 @@
-import { ResourceType } from '@src/domain.objects';
+import { ResourceType } from '@/src/domain.objects';
 
 import { extractResourceTypeAndNameFromDDL } from './extractResourceTypeAndNameFromDDL';
 

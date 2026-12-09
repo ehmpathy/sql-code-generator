@@ -1,5 +1,5 @@
-import { DataType } from '@src/domain.objects';
-import { TypeDefinitionOfResourceColumn } from '@src/domain.objects/TypeDefinitionOfResourceColumn';
+import { DataType } from '@/src/domain.objects';
+import { TypeDefinitionOfResourceColumn } from '@/src/domain.objects/TypeDefinitionOfResourceColumn';
 
 import { extractTypeDefinitionFromColumnSql } from './extractTypeDefinitionFromColumnSql';
 

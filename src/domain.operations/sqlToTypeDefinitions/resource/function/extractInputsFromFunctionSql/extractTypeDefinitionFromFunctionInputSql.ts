@@ -1,6 +1,6 @@
-import { DataType } from '@src/domain.objects';
-import { TypeDefinitionOfResourceInput } from '@src/domain.objects/TypeDefinitionOfResourceInput';
-import { extractDataTypeFromColumnOrArgumentDefinitionSql } from '@src/domain.operations/sqlToTypeDefinitions/resource/common/extractDataTypeFromColumnOrArgumentDefinitionSql';
+import { DataType } from '@/src/domain.objects';
+import { TypeDefinitionOfResourceInput } from '@/src/domain.objects/TypeDefinitionOfResourceInput';
+import { extractDataTypeFromColumnOrArgumentDefinitionSql } from '@/src/domain.operations/sqlToTypeDefinitions/resource/common/extractDataTypeFromColumnOrArgumentDefinitionSql';
 
 export const extractTypeDefinitionFromFunctionInputSql = ({
   sql,

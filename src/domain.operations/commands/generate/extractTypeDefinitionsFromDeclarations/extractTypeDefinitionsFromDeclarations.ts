@@ -2,7 +2,7 @@ import type {
   DatabaseLanguage,
   QueryDeclaration,
   ResourceDeclaration,
-} from '@src/domain.objects';
+} from '@/src/domain.objects';
 
 import { getTypeDefinitionFromDeclarationWithHelpfulError } from './getTypeDefinitionFromDeclarationWithHelpfulError';
 import { grabTypeDefinitionsForReferencedDatabaseProvidedFunctions } from './grabTypeDefinitionsForReferencedDatabaseProvidedFunctions/grabTypeDefinitionsForReferencedDatabaseProvidedFunctions';

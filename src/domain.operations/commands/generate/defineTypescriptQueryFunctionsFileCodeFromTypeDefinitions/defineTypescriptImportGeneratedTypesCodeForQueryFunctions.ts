@@ -1,8 +1,8 @@
 import type {
   GeneratedOutputPaths,
   TypeDefinitionOfQuery,
-} from '@src/domain.objects';
-import { defineTypescriptQueryFunctionForQuery } from '@src/domain.operations/typeDefinitionsToCode/query/defineTypescriptQueryFunctionForQuery';
+} from '@/src/domain.objects';
+import { defineTypescriptQueryFunctionForQuery } from '@/src/domain.operations/typeDefinitionsToCode/query/defineTypescriptQueryFunctionForQuery';
 
 import { QueryFunctionsOutputPathNotDefinedButRequiredError } from './QueryFunctionsOutputPathNotDefinedError';
 import { getRelativePathFromFileToFile } from './utils/getRelativePathFromFileToFile';

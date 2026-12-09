@@ -1,6 +1,6 @@
 import YAML from 'yaml';
 
-import { readFileAsync } from '@src/domain.operations/common/readFileAsync';
+import { readFileAsync } from '@/src/domain.operations/common/readFileAsync';
 
 export const readYmlFile = async ({ filePath }: { filePath: string }) => {
   // check path is for yml file

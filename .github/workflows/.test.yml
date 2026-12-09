@@ -12,9 +12,40 @@ on:
         required: false
         type: string
         default: "us-east-1"
+    # .what = the result of each job (success, failure, cancelled, or skipped)
+    # .why  = the `guard` in test.yml names each job that did not pass, so a reviewer
+    #         clicks once to the cause. `jobs.<id>.result` is readable only here, in a reusable
+    #         workflow's outputs, so no `actions: read` grant is needed to name them
+    outputs:
+      result-install:
+        value: ${{ jobs.install.result }}
+      result-test-commits:
+        value: ${{ jobs.test-commits.result }}
+      result-test-types:
+        value: ${{ jobs.test-types.result }}
+      result-test-format:
+        value: ${{ jobs.test-format.result }}
+      result-test-lint:
+        value: ${{ jobs.test-lint.result }}
+      result-test-unit:
+        value: ${{ jobs.test-unit.result }}
+      result-enshard:
+        value: ${{ jobs.enshard.result }}
+      result-test-shards-omit:
+        value: ${{ jobs.test-shards-omit.result }}
+      result-test-shards-integration:
+        value: ${{ jobs.test-shards-integration.result }}
+      result-test-shards-acceptance:
+        value: ${{ jobs.test-shards-acceptance.result }}
+      result-test-evaluation:
+        value: ${{ jobs.test-evaluation.result }}
+      result-test-integration:
+        value: ${{ jobs.test-integration.result }}
+      result-test-acceptance-locally:
+        value: ${{ jobs.test-acceptance-locally.result }}
 
+# .why = least privilege: only the jobs that assume the aws role grant id-token, at job scope
 permissions:
-  id-token: write # required for oidc
   contents: read
 
 jobs:
@@ -28,20 +59,21 @@ jobs:
     needs: [install, test-shards-omit]
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0 # we need all commits to test:commits
 
       - name: set node-version
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: ".nvmrc"
 
       - name: get node-modules from cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ./node_modules
           key: ${{ needs.install.outputs.node-modules-cache-key }}
+          fail-on-cache-miss: true
 
       - name: test:commits
         run: npm run test:commits
@@ -51,18 +83,19 @@ jobs:
     needs: [install, test-shards-omit]
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: set node-version
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: ".nvmrc"
 
       - name: get node-modules from cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ./node_modules
           key: ${{ needs.install.outputs.node-modules-cache-key }}
+          fail-on-cache-miss: true
 
       - name: build
         run: npm run build # build before test:types, to ensure .dist/ artifacts are importable for blackbox tests
@@ -70,26 +103,29 @@ jobs:
       - name: test:types
         run: npm run test:types
 
+      # .why = a native export with the flags `eas update` passes, so a bundler skew turns the pr red,
+      #        never a tag; it runs only where a practice declares `build:native` (expo apps)
+      - name: build:native
+        run: npm run build:native --if-present
+
   test-format:
     runs-on: ubuntu-24.04
     needs: [install, test-shards-omit]
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: set node version
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: ".nvmrc"
 
-      - name: set terraform version
-        uses: hashicorp/setup-terraform@v3
-
       - name: get node-modules from cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ./node_modules
           key: ${{ needs.install.outputs.node-modules-cache-key }}
+          fail-on-cache-miss: true
 
       - name: test:format
         run: npm run test:format
@@ -99,18 +135,23 @@ jobs:
     needs: [install, test-shards-omit]
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: set node-version
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: ".nvmrc"
 
       - name: get node-modules from cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ./node_modules
           key: ${{ needs.install.outputs.node-modules-cache-key }}
+          fail-on-cache-miss: true
+
+      # .why = lint the same linked .agent/repo=* role tree a laptop holds
+      - name: prepare:rhachet
+        run: npm run prepare:rhachet --if-present
 
       - name: test:lint
         run: npm run test:lint
@@ -120,18 +161,19 @@ jobs:
     needs: [install, test-shards-omit]
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: set node-version
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: ".nvmrc"
 
       - name: get node-modules from cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ./node_modules
           key: ${{ needs.install.outputs.node-modules-cache-key }}
+          fail-on-cache-miss: true
 
       - name: test:unit
         run: THOROUGH=true npm run test:unit
@@ -147,7 +189,7 @@ jobs:
       acceptance-patterns: ${{ steps.acceptance.outputs.patterns }}
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           sparse-checkout: |
             jest.integration.shards.jsonc
@@ -182,24 +224,28 @@ jobs:
   test-shards-integration:
     runs-on: ubuntu-24.04
     needs: [install, enshard]
+    permissions:
+      contents: read
+      id-token: write # required for oidc
     strategy:
       fail-fast: false
       matrix:
         shard: ${{ fromJson(needs.enshard.outputs.integration-matrix) }}
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: set node-version
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: ".nvmrc"
 
       - name: get node-modules from cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ./node_modules
           key: ${{ needs.install.outputs.node-modules-cache-key }}
+          fail-on-cache-miss: true
 
       # .why = keyrack.yml can extend other manifests via symlinks (e.g., .agent/repo=ehmpathy/role=mechanic/keyrack.yml)
       #        prepare:rhachet creates these symlinks so keyrack.source() can hydrate extended keys
@@ -218,7 +264,7 @@ jobs:
 
       - name: get aws auth, if creds supplied
         if: ${{ inputs.creds-aws-role-arn }}
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: ${{ inputs.creds-aws-role-arn }}
           aws-region: ${{ inputs.creds-aws-region }}
@@ -226,11 +272,13 @@ jobs:
       - name: start:testdb
         run: npm run start:testdb --if-present
 
-      - name: start:livedb:dev
-        run: npm run start:livedb:dev --if-present
-
       - name: build
         run: npm run build
+
+      # .why = the wake runs last before the suite, so a resumed cluster has no build-long idle in
+      #        which to pause again before the first query
+      - name: start:livedb:prep
+        run: npm run start:livedb:prep --if-present
 
       - name: test:integration (explicit ${{ matrix.shard.index }})
         if: matrix.shard.type == 'explicit'
@@ -252,38 +300,33 @@ jobs:
 
       - name: report slow tests
         if: always() && hashFiles('jest-results.json') != ''
-        run: |
-          set -eu
-          jq -r '.testResults[] | select(.perfStats.runtime != null) | "\(.name):\(.perfStats.runtime)"' jest-results.json | while IFS=: read -r name runtime; do
-            seconds=$((runtime / 1000))
-            if [[ $seconds -ge 30 ]]; then
-              echo "::warning file=${name}::slow test: ${seconds}s"
-            elif [[ $seconds -ge 10 ]]; then
-              echo "::notice file=${name}::test duration: ${seconds}s"
-            fi
-          done
+        uses: ./.github/actions/report-slow-tests
 
   test-shards-acceptance:
     runs-on: ubuntu-24.04
     needs: [install, enshard]
+    permissions:
+      contents: read
+      id-token: write # required for oidc
     strategy:
       fail-fast: false
       matrix:
         shard: ${{ fromJson(needs.enshard.outputs.acceptance-matrix) }}
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: set node-version
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: ".nvmrc"
 
       - name: get node-modules from cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ./node_modules
           key: ${{ needs.install.outputs.node-modules-cache-key }}
+          fail-on-cache-miss: true
 
       # .why = keyrack.yml can extend other manifests via symlinks (e.g., .agent/repo=ehmpathy/role=mechanic/keyrack.yml)
       #        prepare:rhachet creates these symlinks so keyrack.source() can hydrate extended keys
@@ -302,7 +345,7 @@ jobs:
 
       - name: get aws auth, if creds supplied
         if: ${{ inputs.creds-aws-role-arn }}
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: ${{ inputs.creds-aws-role-arn }}
           aws-region: ${{ inputs.creds-aws-region }}
@@ -310,18 +353,26 @@ jobs:
       - name: start:testdb
         run: npm run start:testdb --if-present
 
-      - name: start:livedb:dev
-        run: npm run start:livedb:dev --if-present
-
       - name: build
         run: npm run build
 
+      # .why = the wake runs last before the suite, so a resumed cluster has no build-long idle in
+      #        which to pause again before the first query
+      - name: start:livedb:prep
+        run: npm run start:livedb:prep --if-present
+
+      # .why = the PR acceptance gate runs IN-PROCESS (LOCALLY=true), not against a deployed fleet.
+      #        a PR has no deployed lambda to invoke, and a service that publishes only dev/prep (no
+      #        `test` fleet) would target `svc-<name>-test-*` — a slug that does not exist — and 404
+      #        on every call. in-process runs the handler directly, so a fleetless service inherits a
+      #        green PR gate out of the box rather than hand-patching LOCALLY=true into this shard.
+      #        the deployed-fleet acceptance run is a separate post-deploy grain (.deploy-sls.yml).
       - name: test:acceptance (explicit ${{ matrix.shard.index }})
         if: matrix.shard.type == 'explicit'
         run: |
           set -eu
           patterns='${{ join(matrix.shard.patterns, '|') }}'
-          THOROUGH=true npm run test:acceptance -- --testPathPatterns="$patterns" --json --outputFile=jest-results.json
+          LOCALLY=true THOROUGH=true npm run test:acceptance -- --testPathPatterns="$patterns" --json --outputFile=jest-results.json
 
       - name: test:acceptance (dynamic ${{ matrix.shard.shard }}/${{ matrix.shard.total }})
         if: matrix.shard.type == 'dynamic'
@@ -329,23 +380,83 @@ jobs:
           set -eu
           exclude='${{ needs.enshard.outputs.acceptance-patterns }}'
           if [[ -n "$exclude" ]]; then
-            THOROUGH=true npm run test:acceptance -- --testPathIgnorePatterns="$exclude" --shard=${{ matrix.shard.shard }}/${{ matrix.shard.total }} --json --outputFile=jest-results.json
+            LOCALLY=true THOROUGH=true npm run test:acceptance -- --testPathIgnorePatterns="$exclude" --shard=${{ matrix.shard.shard }}/${{ matrix.shard.total }} --json --outputFile=jest-results.json
           else
-            THOROUGH=true npm run test:acceptance -- --shard=${{ matrix.shard.shard }}/${{ matrix.shard.total }} --json --outputFile=jest-results.json
+            LOCALLY=true THOROUGH=true npm run test:acceptance -- --shard=${{ matrix.shard.shard }}/${{ matrix.shard.total }} --json --outputFile=jest-results.json
           fi
+
+      # .why = a red walk keeps its render, so a baseline that must change is taken from ci, never
+      #        re-snapped on a host whose fonts differ
+      - name: upload test-results, on failure
+        if: failure() && hashFiles('test-results/**') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: test-results-acceptance-${{ strategy.job-index }}
+          path: test-results/
 
       - name: report slow tests
         if: always() && hashFiles('jest-results.json') != ''
-        run: |
-          set -eu
-          jq -r '.testResults[] | select(.perfStats.runtime != null) | "\(.name):\(.perfStats.runtime)"' jest-results.json | while IFS=: read -r name runtime; do
-            seconds=$((runtime / 1000))
-            if [[ $seconds -ge 30 ]]; then
-              echo "::warning file=${name}::slow test: ${seconds}s"
-            elif [[ $seconds -ge 10 ]]; then
-              echo "::notice file=${name}::test duration: ${seconds}s"
-            fi
-          done
+        uses: ./.github/actions/report-slow-tests
+
+  # .why = evaluation tests grade a brain's output and sit outside the unit, integration, and
+  #        acceptance globs, so no other job runs them. in a repo with no `test:evaluation`
+  #        command, every step after the presence check is skipped, so the job costs one checkout
+  test-evaluation:
+    runs-on: ubuntu-24.04
+    needs: [install]
+    permissions:
+      contents: read
+      id-token: write # required for oidc
+    steps:
+      - name: checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: has test:evaluation?
+        id: presence
+        run: echo "declared=$(jq -r '.scripts["test:evaluation"] != null' package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: set node-version
+        if: steps.presence.outputs.declared == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: get node-modules from cache
+        if: steps.presence.outputs.declared == 'true'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ./node_modules
+          key: ${{ needs.install.outputs.node-modules-cache-key }}
+          fail-on-cache-miss: true
+
+      - name: prepare:rhachet
+        if: steps.presence.outputs.declared == 'true'
+        run: npm run prepare:rhachet --if-present
+
+      - name: keyrack firewall
+        if: steps.presence.outputs.declared == 'true'
+        run: npx rhachet keyrack firewall --env test --from 'json(env://SECRETS_JSON)' --into github.actions
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+
+      - name: get aws auth, if creds supplied
+        if: ${{ steps.presence.outputs.declared == 'true' && inputs.creds-aws-role-arn }}
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ inputs.creds-aws-role-arn }}
+          aws-region: ${{ inputs.creds-aws-region }}
+
+      - name: start:testdb
+        if: steps.presence.outputs.declared == 'true'
+        run: npm run start:testdb --if-present
+
+      - name: build
+        if: steps.presence.outputs.declared == 'true'
+        run: npm run build
+
+      - name: test:evaluation
+        if: steps.presence.outputs.declared == 'true'
+        run: npm run test:evaluation --if-present
 
   # union job: aggregates shard results into single status for pr merge constraints
   test-integration:

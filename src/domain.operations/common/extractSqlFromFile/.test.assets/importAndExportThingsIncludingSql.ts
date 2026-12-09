@@ -1,5 +1,5 @@
-// import { dbConnection } from '@src/domain.operations/utils/database';
-// import { sqlQueryFindSuggestionById } from '@src/domain.operations/common/extractSqlFromFile/generated/queries';
+// import { dbConnection } from '@/src/domain.operations/utils/database';
+// import { sqlQueryFindSuggestionById } from '@/src/domain.operations/common/extractSqlFromFile/generated/queries';
 // import { fromDatabaseObject } from './fromDatabaseObject';
 
 export const sql = `

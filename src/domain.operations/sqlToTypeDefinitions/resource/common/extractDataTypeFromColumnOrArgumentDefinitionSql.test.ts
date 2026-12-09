@@ -1,4 +1,4 @@
-import { DataType } from '@src/domain.objects';
+import { DataType } from '@/src/domain.objects';
 
 import { extractDataTypeFromColumnOrArgumentDefinitionSql } from './extractDataTypeFromColumnOrArgumentDefinitionSql';
 
