@@ -1,0 +1,19 @@
+{
+  "key": "49f904c6a1ca89ca",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-ehmpathy"
+  },
+  "exid": null,
+  "title": "fix(git.commit.push): parse the new pr number to one integer on the as-human path",
+  "description": "# 🌙 dream: `git.commit.push` parses its new pr number clean\n\n- kind: reseed\n- owner: rhachet-roles-ehmpathy (mechanic `git.commit.push`)\n- caught 2026-12-06\n\n## .the cue that fired\n\n`rhx git.commit.push --mode apply --auth as-human` on sql-code-generator opened pr #101, then printed `pr: pr #101` with a stray `1` on the next line, and its watch step refused: `--which must be a pr number; got '101\\n1'`.\n\n## .the gap, precisely\n\nthe as-human path captures the pr number from a gh call whose output carries a second line (likely a count or an echo of a second lookup). the capture keeps both lines, so the pr number fed to `git.pull.watch set --which` is not an integer.\n\n## .the shape of the fix\n\ncapture only the first integer from the gh output (or read `gh pr view --json number -q .number`). clamp: a test that stubs gh output with an extra line after the number and asserts the watch receives `101`.\n\n## .why it is not done in this round\n\nthe skill lives in another repo; this route repairs sql-code-generator only.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": "findsert",
+  "heldSeq": 4,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1739"
+}
