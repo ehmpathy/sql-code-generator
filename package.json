@@ -3,7 +3,7 @@
   "author": "ehmpathy",
   "description": "Generate code from your SQL schema and queries for type safety and development speed.",
   "private": false,
-  "version": "0.11.0",
+  "version": "0.11.1",
   "repository": "ehmpathy/sql-code-generator",
   "homepage": "https://github.com/ehmpathy/sql-code-generator",
   "keywords": [
