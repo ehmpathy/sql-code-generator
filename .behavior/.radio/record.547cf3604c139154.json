@@ -1,0 +1,19 @@
+{
+  "key": "547cf3604c139154",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "rhachet-roles-ehmpathy"
+  },
+  "exid": null,
+  "title": "fix(git.release): --watch never reports green before the head sha has checks",
+  "description": "# 🌙 dream: `git.release --watch` never reports green before checks start\n\n- kind: reseed\n- owner: rhachet-roles-ehmpathy (mechanic `git.release`)\n- caught 2026-12-06\n\n## .the cue that fired\n\nright after the push of sql-code-generator pr #101, `rhx git.release --watch` printed `👌 all checks passed` and `no runs inflight` in 0s, twice. at the same moment, `gh pr checks 101` listed install and test jobs not yet started.\n\n## .the gap, precisely\n\nthe watch reads its status before github has registered the runs for the new head sha (or reads checks off a stale sha), and an empty set reads as all passed. a false green after a push is the exact moment a driver acts on it.\n\n## .the shape of the fix\n\nkey the status on the pr head sha; an empty check set for that sha reads as \"awaited\", never \"passed\"; wait a bounded time for the first run to register. clamp: a fixture where the check set is empty for the head sha; assert the watch does not report passed.\n\n## .why it is not done in this round\n\nthe skill lives in another repo; this route repairs sql-code-generator only. `gh pr checks --watch` covered the gap here.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": "findsert",
+  "heldSeq": 5,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1740"
+}

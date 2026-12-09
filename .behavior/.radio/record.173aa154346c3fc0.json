@@ -1,0 +1,19 @@
+{
+  "key": "173aa154346c3fc0",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "declapract-typescript-ehmpathy"
+  },
+  "exid": null,
+  "title": "fix(lint): the dpdmrc fix keeps the comment of a node_modules entry it drops",
+  "description": "# 🌙 dream: the dpdmrc fix drops the comment with its node_modules entry\n\n- kind: reseed\n- owner: declapract-typescript-ehmpathy (`practices/lint/best-practice/.dpdmrc.yaml.declapract.ts`)\n- caught 2026-12-01\n\n## .the cue that fired\n\nafter the sql-code-generator upgrade, `.dpdmrc.yaml` kept the comment \"node_modules cycles are external packages — cannot fix\" above an entry the fix had removed. the comment now claims the opposite of the policy.\n\n## .the gap, precisely\n\nthe fix filters `seq.items` to drop `node_modules` entries. the yaml document api keeps a comment above an item as `commentBefore`, on that item or on the next one, so the comment survives over the wrong entry.\n\n## .the shape of the fix\n\nwhen the fix drops an item, also drop its `commentBefore`; where yaml attached that comment to the next item, clear the part that came from the dropped one. clamp: a fixture with a commented `- node_modules` entry above a commented adopter entry; assert the output keeps only the adopter's comment.\n\n## .why it is not done in this round\n\nthe code lives in another repo; this route upgrades one consumer. the consumer-side symptom is already fixed here.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": "findsert",
+  "heldSeq": 1,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1009"
+}

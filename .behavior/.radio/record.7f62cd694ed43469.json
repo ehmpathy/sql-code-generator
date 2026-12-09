@@ -1,0 +1,19 @@
+{
+  "key": "7f62cd694ed43469",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "declapract-typescript-ehmpathy"
+  },
+  "exid": null,
+  "title": "fix(tests-node): a role llm key no test reads must not gate the repo test suites",
+  "description": "# 🌙 dream: a role's keyrack never gates a repo's test suites\n\n- kind: reseed\n- owner: declapract-typescript-ehmpathy (jest prepare files) · rhachet-roles-ehmpathy (mechanic keyrack)\n- caught 2026-12-01\n\n## .the cue that fired\n\nthe sql-code-generator declapract upgrade halted `test:acceptance:locally` on `ehmpathy.test.OPENROUTER_API_KEY absent`. the repo never calls openrouter.\n\n## .the gap, precisely\n\n`.agent/keyrack.yml` extends each enrolled role's keyrack. `jest.acceptance.prepare.ts` sources the merged keyrack for env `test` in strict mode. so a key a role skill needs (mechanic 1.45.2 adds `env.test: OPENROUTER_API_KEY`) becomes a hard gate on every repo's test suite, though no test reads it.\n\n## .the shape of the fix\n\nthe test prepare sources only the keys the repo itself declares (its own `env.test`), or the role manifests declare their skill keys under a scope the test prepare skips. either way, a role key never gates a repo's test suite.\n\n## .why it is not done in this round\n\nthe fix lives in two upstream packages; this route upgrades one consumer repo.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": "findsert",
+  "heldSeq": 2,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1010"
+}
